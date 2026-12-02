@@ -5,22 +5,256 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>XTTech — Hướng dẫn sử dụng Module Kế toán</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify@4.13.1/lib/themes/vue.css">
+  <style>
+    :root {
+      --theme-color: #045863;
+    }
+
+    .sidebar {
+      width: 300px;
+      padding: 12px 0 24px;
+      background: #f8fafc;
+      border-right: 1px solid #e2e8f0;
+    }
+
+    .content {
+      left: 300px;
+    }
+
+    @media screen and (max-width: 768px) {
+      .sidebar {
+        width: 280px;
+      }
+      .content {
+        left: 0;
+      }
+    }
+
+    .sidebar .app-name {
+      margin: 8px 16px 12px;
+      text-align: left;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: #045863;
+    }
+
+    .sidebar .search {
+      margin: 0 12px 10px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 10px;
+    }
+
+    .sidebar .search input {
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      padding: 6px 10px;
+      font-size: 13px;
+      background: #ffffff;
+    }
+
+    .sidebar-nav {
+      padding: 0 10px;
+    }
+
+    .sidebar-nav > ul {
+      margin: 0;
+      padding: 0;
+    }
+
+    .sidebar-nav li {
+      margin: 2px 0;
+      list-style: none;
+    }
+
+    .sidebar-nav li.has-children > .sidebar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      border-radius: 8px;
+      transition: background-color 0.15s ease;
+    }
+
+    .sidebar-nav li.has-children > .sidebar-row:hover {
+      background: #e2e8f0;
+    }
+
+    .sidebar-nav li.has-children > .sidebar-row > a {
+      flex: 1;
+      min-width: 0;
+      font-weight: 600;
+      color: #1e293b;
+      padding: 7px 8px 7px 10px;
+      margin: 0;
+      border-right: none !important;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sidebar-nav > ul > li:not(.has-children) > a {
+      display: block;
+      font-weight: 600;
+      color: #1e293b;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border-right: none !important;
+    }
+
+    .sidebar-nav > ul > li:not(.has-children) > a:hover {
+      background: #e2e8f0;
+      text-decoration: none;
+    }
+
+    .sidebar-nav li.active > a,
+    .sidebar-nav li.active > .sidebar-row > a {
+      color: #045863 !important;
+      background: #e6f4f5;
+      border-radius: 8px;
+      border-right: none !important;
+    }
+
+    .sidebar-nav li.has-children > .sidebar-row > .sidebar-toggle {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      margin-right: 4px;
+      border: none;
+      background: transparent;
+      color: #64748b;
+      cursor: pointer;
+      border-radius: 6px;
+      font-size: 12px;
+      line-height: 1;
+      transition: transform 0.18s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .sidebar-nav li.has-children > .sidebar-row > .sidebar-toggle:hover {
+      background: #cbd5e1;
+      color: #0f172a;
+    }
+
+    .sidebar-nav li.has-children.open > .sidebar-row > .sidebar-toggle {
+      transform: rotate(90deg);
+      color: #045863;
+    }
+
+    /* Mặc định đóng toàn bộ tabs con */
+    .sidebar-nav li.has-children > ul {
+      display: none;
+      margin: 3px 0 6px 12px;
+      padding-left: 10px;
+      border-left: 2px solid #cbd5e1;
+    }
+
+    .sidebar-nav li.has-children.open > ul {
+      display: block;
+    }
+
+    .sidebar-nav li.has-children > ul > li > a {
+      display: block;
+      font-size: 13px;
+      font-weight: 400;
+      color: #475569;
+      padding: 5px 8px;
+      border-radius: 6px;
+      border-right: none !important;
+    }
+
+    .sidebar-nav li.has-children > ul > li > a:hover {
+      background: #e2e8f0;
+      color: #0f172a;
+      text-decoration: none;
+    }
+
+    .sidebar-nav li.has-children > ul > li.active > a {
+      color: #045863 !important;
+      font-weight: 600;
+      background: #e6f4f5;
+    }
+
+    /* Ẩn hoàn toàn menu con tự sinh từ tiêu đề bên trong mỗi bài viết */
+    .sidebar-nav .app-sub-sidebar {
+      display: none !important;
+    }
+  </style>
 </head>
 <body>
   <div id="app">Đang tải tài liệu...</div>
   <script>
-    window.$docsify = {
-      name: 'XTTech Kế toán',
-      homepage: 'README.md',
-      loadSidebar: true,
-      subMaxLevel: 2,
-      relativePath: false,
-      search: {
-        placeholder: 'Tìm kiếm hướng dẫn...',
-        noData: 'Không tìm thấy kết quả phù hợp',
-        depth: 3
+    (function () {
+      function setupCollapsibleSidebar(hook) {
+        hook.doneEach(function () {
+          var nav = document.querySelector('.sidebar-nav');
+          if (!nav) return;
+
+          var topItems = nav.querySelectorAll(':scope > ul > li');
+          topItems.forEach(function (li) {
+            var childUl = null;
+            var link = null;
+            for (var i = 0; i < li.children.length; i++) {
+              var el = li.children[i];
+              if (el.tagName === 'UL') childUl = el;
+              if (el.tagName === 'A') link = el;
+            }
+            if (!childUl || !link) return;
+
+            li.classList.add('has-children');
+
+            // Bọc link + nút mũi tên vào 1 hàng nếu chưa bọc
+            if (!li.querySelector(':scope > .sidebar-row')) {
+              var row = document.createElement('div');
+              row.className = 'sidebar-row';
+
+              var btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = 'sidebar-toggle';
+              btn.setAttribute('aria-label', 'Đóng hoặc mở danh sách tab');
+              btn.innerHTML = '&#9654;';
+
+              btn.addEventListener('click', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                var willOpen = !li.classList.contains('open');
+                li.classList.toggle('open', willOpen);
+                btn.setAttribute('aria-expanded', String(willOpen));
+              });
+
+              li.insertBefore(row, link);
+              row.appendChild(link);
+              row.appendChild(btn);
+            }
+
+            // Mặc định tất cả đóng; chỉ mở nhóm chứa mục đang active (nếu đang mở trang/tab thuộc nhóm đó)
+            var isInsideActive =
+              li.classList.contains('active') || Boolean(childUl.querySelector('li.active'));
+            li.classList.toggle('open', isInsideActive);
+
+            var toggleBtn = li.querySelector(':scope > .sidebar-row > .sidebar-toggle');
+            if (toggleBtn) {
+              toggleBtn.setAttribute('aria-expanded', String(isInsideActive));
+            }
+          });
+        });
       }
-    };
+
+      window.$docsify = {
+        name: 'XTTech Kế toán',
+        homepage: 'README.md',
+        loadSidebar: true,
+        subMaxLevel: 0,
+        relativePath: false,
+        search: {
+          placeholder: 'Tìm kiếm hướng dẫn...',
+          noData: 'Không tìm thấy kết quả phù hợp',
+          depth: 3
+        },
+        plugins: [setupCollapsibleSidebar]
+      };
+    })();
   </script>
   <script src="https://cdn.jsdelivr.net/npm/docsify@4.13.1/lib/docsify.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/docsify@4.13.1/lib/plugins/search.min.js"></script>
