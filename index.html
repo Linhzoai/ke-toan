@@ -31,7 +31,7 @@
     }
 
     .sidebar .app-name {
-      margin: 8px 16px 12px;
+      margin: 8px 14px 12px;
       text-align: left;
       font-weight: 700;
       font-size: 1.15rem;
@@ -52,21 +52,39 @@
       background: #ffffff;
     }
 
-    .sidebar-nav {
+    .sidebar .sidebar-nav {
       padding: 0 10px;
     }
 
-    .sidebar-nav > ul {
-      margin: 0;
-      padding: 0;
+    /* Các trang chính sát bên trái */
+    .sidebar .sidebar-nav > ul {
+      margin: 0 !important;
+      padding: 0 !important;
     }
 
-    .sidebar-nav li {
+    .sidebar .sidebar-nav li {
       margin: 2px 0;
       list-style: none;
     }
 
-    .sidebar-nav li.has-children > .sidebar-row {
+    .sidebar .sidebar-nav > ul > li:not(.has-children) > a {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: #0f172a;
+      padding: 7px 10px;
+      margin: 0;
+      border-radius: 8px;
+      border-right: none !important;
+      text-align: left;
+    }
+
+    .sidebar .sidebar-nav > ul > li:not(.has-children) > a:hover {
+      background: #e2e8f0;
+      text-decoration: none;
+    }
+
+    .sidebar .sidebar-nav li.has-children > .sidebar-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -75,46 +93,34 @@
       transition: background-color 0.15s ease;
     }
 
-    .sidebar-nav li.has-children > .sidebar-row:hover {
+    .sidebar .sidebar-nav li.has-children > .sidebar-row:hover {
       background: #e2e8f0;
     }
 
-    .sidebar-nav li.has-children > .sidebar-row > a {
+    .sidebar .sidebar-nav li.has-children > .sidebar-row > a {
       flex: 1;
       min-width: 0;
+      font-size: 14px;
       font-weight: 600;
-      color: #1e293b;
-      padding: 7px 8px 7px 10px;
+      color: #0f172a;
+      padding: 7px 6px 7px 10px;
       margin: 0;
       border-right: none !important;
+      text-align: left;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .sidebar-nav > ul > li:not(.has-children) > a {
-      display: block;
-      font-weight: 600;
-      color: #1e293b;
-      padding: 7px 10px;
-      border-radius: 8px;
-      border-right: none !important;
-    }
-
-    .sidebar-nav > ul > li:not(.has-children) > a:hover {
-      background: #e2e8f0;
-      text-decoration: none;
-    }
-
-    .sidebar-nav li.active > a,
-    .sidebar-nav li.active > .sidebar-row > a {
+    .sidebar .sidebar-nav li.active > a,
+    .sidebar .sidebar-nav li.active > .sidebar-row > a {
       color: #045863 !important;
       background: #e6f4f5;
       border-radius: 8px;
       border-right: none !important;
     }
 
-    .sidebar-nav li.has-children > .sidebar-row > .sidebar-toggle {
+    .sidebar .sidebar-nav li.has-children > .sidebar-row > .sidebar-toggle {
       flex: 0 0 auto;
       display: inline-flex;
       align-items: center;
@@ -127,57 +133,59 @@
       color: #64748b;
       cursor: pointer;
       border-radius: 6px;
-      font-size: 12px;
+      font-size: 11px;
       line-height: 1;
       transition: transform 0.18s ease, background-color 0.15s ease, color 0.15s ease;
     }
 
-    .sidebar-nav li.has-children > .sidebar-row > .sidebar-toggle:hover {
+    .sidebar .sidebar-nav li.has-children > .sidebar-row > .sidebar-toggle:hover {
       background: #cbd5e1;
       color: #0f172a;
     }
 
-    .sidebar-nav li.has-children.open > .sidebar-row > .sidebar-toggle {
+    .sidebar .sidebar-nav li.has-children.open > .sidebar-row > .sidebar-toggle {
       transform: rotate(90deg);
       color: #045863;
     }
 
-    /* Mặc định đóng toàn bộ tabs con */
-    .sidebar-nav li.has-children > ul {
+    /* Các tab con lệch sang phải rõ ràng và mặc định đóng */
+    .sidebar .sidebar-nav li.has-children > ul {
       display: none;
-      margin: 3px 0 6px 12px;
-      padding-left: 10px;
+      margin: 4px 0 8px 18px !important;
+      padding-left: 12px !important;
       border-left: 2px solid #cbd5e1;
     }
 
-    .sidebar-nav li.has-children.open > ul {
+    .sidebar .sidebar-nav li.has-children.open > ul {
       display: block;
     }
 
-    .sidebar-nav li.has-children > ul > li > a {
+    .sidebar .sidebar-nav li.has-children > ul > li > a {
       display: block;
       font-size: 13px;
       font-weight: 400;
       color: #475569;
       padding: 5px 8px;
+      margin: 0;
       border-radius: 6px;
       border-right: none !important;
+      text-align: left;
     }
 
-    .sidebar-nav li.has-children > ul > li > a:hover {
+    .sidebar .sidebar-nav li.has-children > ul > li > a:hover {
       background: #e2e8f0;
       color: #0f172a;
       text-decoration: none;
     }
 
-    .sidebar-nav li.has-children > ul > li.active > a {
+    .sidebar .sidebar-nav li.has-children > ul > li.active > a {
       color: #045863 !important;
       font-weight: 600;
       background: #e6f4f5;
     }
 
     /* Ẩn hoàn toàn menu con tự sinh từ tiêu đề bên trong mỗi bài viết */
-    .sidebar-nav .app-sub-sidebar {
+    .sidebar .sidebar-nav .app-sub-sidebar {
       display: none !important;
     }
   </style>
@@ -193,18 +201,14 @@
 
           var topItems = nav.querySelectorAll(':scope > ul > li');
           topItems.forEach(function (li) {
-            var childUl = null;
-            var link = null;
-            for (var i = 0; i < li.children.length; i++) {
-              var el = li.children[i];
-              if (el.tagName === 'UL') childUl = el;
-              if (el.tagName === 'A') link = el;
-            }
+            var childUl = li.querySelector(':scope > ul');
+            var directLink = li.querySelector(':scope > a');
+            var pWrap = li.querySelector(':scope > p');
+            var link = directLink || (pWrap ? pWrap.querySelector('a') : null);
             if (!childUl || !link) return;
 
             li.classList.add('has-children');
 
-            // Bọc link + nút mũi tên vào 1 hàng nếu chưa bọc
             if (!li.querySelector(':scope > .sidebar-row')) {
               var row = document.createElement('div');
               row.className = 'sidebar-row';
@@ -223,12 +227,27 @@
                 btn.setAttribute('aria-expanded', String(willOpen));
               });
 
-              li.insertBefore(row, link);
-              row.appendChild(link);
-              row.appendChild(btn);
+              link.addEventListener('click', function () {
+                if (li.classList.contains('active')) {
+                  var willOpen = !li.classList.contains('open');
+                  li.classList.toggle('open', willOpen);
+                  btn.setAttribute('aria-expanded', String(willOpen));
+                }
+              });
+
+              if (pWrap && !directLink) {
+                li.insertBefore(row, pWrap);
+                row.appendChild(link);
+                row.appendChild(btn);
+                pWrap.remove();
+              } else {
+                li.insertBefore(row, link);
+                row.appendChild(link);
+                row.appendChild(btn);
+              }
             }
 
-            // Mặc định tất cả đóng; chỉ mở nhóm chứa mục đang active (nếu đang mở trang/tab thuộc nhóm đó)
+            // Mặc định tất cả đóng; chỉ mở nhóm chứa mục đang active
             var isInsideActive =
               li.classList.contains('active') || Boolean(childUl.querySelector('li.active'));
             li.classList.toggle('open', isInsideActive);
@@ -244,7 +263,7 @@
       window.$docsify = {
         name: 'XTTech Kế toán',
         homepage: 'README.md',
-        loadSidebar: true,
+        loadSidebar: '_sidebar.md?v=3',
         subMaxLevel: 0,
         relativePath: false,
         search: {
