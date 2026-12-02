@@ -23,11 +23,18 @@
 
     @media screen and (max-width: 768px) {
       .sidebar {
-        width: 280px;
+        width: 300px;
       }
       .content {
         left: 0;
       }
+    }
+
+    /* Nút đóng/mở sidebar mặc định của Docsify (góc dưới trái trên mobile) */
+    button.sidebar-toggle {
+      z-index: 40;
+      background-color: rgba(255, 255, 255, 0.92);
+      border-radius: 0 8px 0 0;
     }
 
     .sidebar .app-name {
@@ -120,7 +127,8 @@
       border-right: none !important;
     }
 
-    .sidebar .sidebar-nav li.has-children > .sidebar-row > .sidebar-toggle {
+    .sidebar .sidebar-nav li.has-children > .sidebar-row > .xt-folder-toggle {
+      position: static;
       flex: 0 0 auto;
       display: inline-flex;
       align-items: center;
@@ -128,6 +136,7 @@
       width: 28px;
       height: 28px;
       margin-right: 4px;
+      padding: 0;
       border: none;
       background: transparent;
       color: #64748b;
@@ -138,12 +147,12 @@
       transition: transform 0.18s ease, background-color 0.15s ease, color 0.15s ease;
     }
 
-    .sidebar .sidebar-nav li.has-children > .sidebar-row > .sidebar-toggle:hover {
+    .sidebar .sidebar-nav li.has-children > .sidebar-row > .xt-folder-toggle:hover {
       background: #cbd5e1;
       color: #0f172a;
     }
 
-    .sidebar .sidebar-nav li.has-children.open > .sidebar-row > .sidebar-toggle {
+    .sidebar .sidebar-nav li.has-children.open > .sidebar-row > .xt-folder-toggle {
       transform: rotate(90deg);
       color: #045863;
     }
@@ -215,7 +224,7 @@
 
               var btn = document.createElement('button');
               btn.type = 'button';
-              btn.className = 'sidebar-toggle';
+              btn.className = 'xt-folder-toggle';
               btn.setAttribute('aria-label', 'Đóng hoặc mở danh sách tab');
               btn.innerHTML = '&#9654;';
 
@@ -252,7 +261,7 @@
               li.classList.contains('active') || Boolean(childUl.querySelector('li.active'));
             li.classList.toggle('open', isInsideActive);
 
-            var toggleBtn = li.querySelector(':scope > .sidebar-row > .sidebar-toggle');
+            var toggleBtn = li.querySelector(':scope > .sidebar-row > .xt-folder-toggle');
             if (toggleBtn) {
               toggleBtn.setAttribute('aria-expanded', String(isInsideActive));
             }
@@ -263,7 +272,7 @@
       window.$docsify = {
         name: 'XTTech Kế toán',
         homepage: 'README.md',
-        loadSidebar: '_sidebar.md?v=3',
+        loadSidebar: '_sidebar.md?v=4',
         subMaxLevel: 0,
         relativePath: false,
         search: {
